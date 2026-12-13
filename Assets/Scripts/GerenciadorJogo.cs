@@ -1,6 +1,6 @@
-
 using UnityEngine;
 using TMPro;
+using UnityEngine.SceneManagement;
 
 public class GerenciadorJogo : MonoBehaviour
 {
@@ -66,15 +66,13 @@ public class GerenciadorJogo : MonoBehaviour
             return;
         }
 
+        // Impede que a fase seja concluída novamente.
         faseConcluida = true;
 
-        if (textoVitoria != null)
-        {
-            textoVitoria.text = "FASE CONCLUÍDA!";
-            textoVitoria.gameObject.SetActive(true);
-        }
+        Debug.Log("VITÓRIA! Carregando a Fase 2...");
 
-        Debug.Log("VITÓRIA! Fase concluída.");
+        // Carrega imediatamente a próxima fase.
+        SceneManager.LoadScene("Fase2");
     }
 
     // Atualiza as informações exibidas na tela

@@ -4,6 +4,10 @@ using UnityEngine.Tilemaps;
 
 public class GerenciadorCenario : MonoBehaviour
 {
+    [Header("Fundos")]
+    [SerializeField] GameObject fundoPlayer1;
+    [SerializeField] GameObject fundoPlayer2;
+
     [Header("Plataformas")]
     [SerializeField] GameObject plataformaPlayer1;
     [SerializeField] GameObject plataformaPlayer2;
@@ -41,6 +45,10 @@ public class GerenciadorCenario : MonoBehaviour
 
     void AtualizarCenario()
     {
+        // Fundos: somente o mundo ativo será exibido
+        ConfigurarFundo(fundoPlayer1, mundoPlayer1);
+        ConfigurarFundo(fundoPlayer2, !mundoPlayer1);
+
         // Plataformas
         ConfigurarElemento(plataformaPlayer1, mundoPlayer1);
         ConfigurarElemento(plataformaPlayer2, !mundoPlayer1);
@@ -56,6 +64,19 @@ public class GerenciadorCenario : MonoBehaviour
         ConfigurarElemento(portaPlayer2, !mundoPlayer1);
     }
 
+    void ConfigurarFundo(GameObject fundo, bool ativo){
+        if (fundo == null)
+        {
+            return;
+        }
+
+        SpriteRenderer sprite = fundo.GetComponent<SpriteRenderer>();
+
+        if (sprite != null)
+        {
+            sprite.enabled = ativo;
+        }
+    }
     void ConfigurarElemento(GameObject elemento, bool ativo)
     {
         if (elemento == null)
@@ -75,7 +96,7 @@ public class GerenciadorCenario : MonoBehaviour
             tilemap.color = cor;
         }
 
-        // Atualiza a transparência de Sprites
+        // Atualiza a transparência dos Sprites
         SpriteRenderer sprite = elemento.GetComponent<SpriteRenderer>();
 
         if (sprite != null)
