@@ -5,7 +5,7 @@ using UnityEngine.SceneManagement;
 public class MenuInicial : MonoBehaviour
 {
     // Nome da cena que contém a fase
-    [SerializeField] string nomeCenaJogo = "SampleScene";
+    [SerializeField] string nomeCenaJogo = "Fase1";
 
     // Inicia o jogo
     public void Jogar()
@@ -16,10 +16,10 @@ public class MenuInicial : MonoBehaviour
     // Fecha o jogo
     public void Sair()
     {
-#if UNITY_EDITOR
-        UnityEditor.EditorApplication.isPlaying = false;
-#else
-        Application.Quit();
-#endif
+        #if UNITY_EDITOR
+                UnityEditor.EditorApplication.isPlaying = false;
+        #else
+                Application.Quit();
+        #endif
     }
 }

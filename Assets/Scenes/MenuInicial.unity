@@ -422,7 +422,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 59f2cb5393acbddc9a5263d4b5b9842f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MenuInicial
-  nomeCenaJogo: SampleScene
+  nomeCenaJogo: Fase1
 --- !u!4 &330080307
 Transform:
   m_ObjectHideFlags: 0

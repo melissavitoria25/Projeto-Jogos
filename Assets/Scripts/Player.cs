@@ -118,14 +118,57 @@ public class Player : MonoBehaviour
         }
     }
 
+    bool EstaNoChao()
+    {
+        Bounds limites = playerFeet.bounds;
+
+        // Três pontos de verificação abaixo dos pés.
+        float margem = Mathf.Min(0.05f, limites.extents.x * 0.5f);
+
+        float[] posicoesX =
+        {
+            limites.min.x + margem,
+            limites.center.x,
+            limites.max.x - margem
+        };
+
+        int camadaGround = LayerMask.GetMask("Ground");
+
+        foreach (float x in posicoesX)
+        {
+            Vector2 origem = new Vector2(
+                x,
+                limites.min.y + 0.02f
+            );
+
+            RaycastHit2D[] resultados = Physics2D.RaycastAll(
+                origem,
+                Vector2.down,
+                0.12f,
+                camadaGround
+            );
+
+            foreach (RaycastHit2D resultado in resultados)
+            {
+                if (resultado.collider == null)
+                    continue;
+
+                // Ignora os próprios colisores do personagem.
+                if (resultado.collider.attachedRigidbody == playerRB)
+                    continue;
+
+                // Só considera superfícies horizontais abaixo dos pés.
+                if (resultado.normal.y > 0.5f)
+                    return true;
+            }
+        }
+
+        return false;
+    }
+
     void VerificarRecargaDash()
     {
-        bool estaNoChao = Physics2D.OverlapBox(
-            playerFeet.bounds.center,
-            playerFeet.bounds.size,
-            0f,
-            LayerMask.GetMask("Ground")
-        );
+        bool estaNoChao = EstaNoChao();
 
         // Registra que o personagem saiu do chão
         if (!estaNoChao && !estaDashando)
@@ -350,12 +393,7 @@ public class Player : MonoBehaviour
     // Executa o primeiro pulo ou o pulo duplo
     void ExecutarPulo()
     {
-        bool estaNoChao = Physics2D.OverlapBox(
-            playerFeet.bounds.center,
-            playerFeet.bounds.size,
-            0f,
-            LayerMask.GetMask("Ground")
-        );
+        bool estaNoChao = EstaNoChao();
 
         if (estaNoChao)
         {
