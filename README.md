@@ -18,6 +18,7 @@ Jogo de plataforma 2D em que você controla dois personagens que coletam orbes d
 | Mover | [A / D ou setas] |
 | Pular | [Espaço] |
 | Trocar Player | [Q] |
+| Dash | [SHIFT] |
 
 ## Tecnologias
 
@@ -51,9 +52,8 @@ ProjectSettings/
 - [x] Movimentação do jogador
 - [x] Espinhos
 - [x] Orbe de luz
-- [ ] [Próxima fase]
-- [ ] [Menu principal]
-- [ ] [Sons e música]
+- [x] [Próxima fase]
+- [x] [Menu principal]
 
 ## Autores
 
