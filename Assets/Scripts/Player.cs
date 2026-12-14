@@ -475,8 +475,20 @@ public class Player : MonoBehaviour
         // Atualiza o cenário.
         gerenciadorCenario.TrocarMundo();
 
-        // Sincroniza as posições com a física.
+        // Sincroniza as posições e colisões.
         Physics2D.SyncTransforms();
+
+        // Verifica se o novo personagem principal ficou
+        // sobreposto à plataforma do mundo ativado.
+        if (gerenciadorCenario.EstaDentroDaPlataforma(novoPrincipal))
+        {
+            Debug.LogWarning(
+                "Troca inválida: personagem dentro da plataforma. Respawn!"
+            );
+
+            ReiniciarDupla();
+            return;
+        }
 
         Debug.Log("Personagens trocados com continuidade de movimento!");
     }

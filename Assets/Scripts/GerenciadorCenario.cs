@@ -1,9 +1,15 @@
-
+using TMPro;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
 public class GerenciadorCenario : MonoBehaviour
 {
+    [Header("Interface")]
+    [SerializeField] TMP_Text textoStatus;
+
+    [SerializeField] Color corTextoMundo1 = Color.white;
+    [SerializeField] Color corTextoMundo2 = Color.black;
+
     [Header("Fundos")]
     [SerializeField] GameObject fundoPlayer1;
     [SerializeField] GameObject fundoPlayer2;
@@ -43,6 +49,51 @@ public class GerenciadorCenario : MonoBehaviour
         AtualizarCenario();
     }
 
+    // Verifica se o personagem está dentro da plataforma do mundo ativo.
+    public bool EstaDentroDaPlataforma(Player personagem)
+    {
+        if (personagem == null)
+            return false;
+
+        // Identifica a plataforma do mundo atualmente ativo.
+        GameObject plataformaAtiva = mundoPlayer1
+            ? plataformaPlayer1
+            : plataformaPlayer2;
+
+        if (plataformaAtiva == null)
+            return false;
+
+        Collider2D[] colisoesPlayer =
+            personagem.GetComponentsInChildren<Collider2D>(true);
+
+        Collider2D[] colisoesPlataforma =
+            plataformaAtiva.GetComponentsInChildren<Collider2D>(true);
+
+        foreach (Collider2D colPlayer in colisoesPlayer)
+        {
+            if (!colPlayer.enabled || colPlayer.isTrigger)
+                continue;
+
+            foreach (Collider2D colPlataforma in colisoesPlataforma)
+            {
+                if (!colPlataforma.enabled || colPlataforma.isTrigger)
+                    continue;
+
+                ColliderDistance2D distancia =
+                    Physics2D.Distance(colPlayer, colPlataforma);
+
+                // Considera somente uma sobreposição real,
+                // ignorando o simples contato com a superfície.
+                if (distancia.isOverlapped && distancia.distance < -0.02f)
+                {
+                    return true;
+                }
+            }
+        }
+
+        return false;
+    }
+
     void AtualizarCenario()
     {
         // Fundos: somente o mundo ativo será exibido
@@ -62,6 +113,14 @@ public class GerenciadorCenario : MonoBehaviour
 
         // Porta somente no mundo do Player2
         ConfigurarElemento(portaPlayer2, !mundoPlayer1);
+
+        // Atualiza a cor do texto conforme o mundo ativo.
+        if (textoStatus != null)
+        {
+            textoStatus.color = mundoPlayer1
+                ? corTextoMundo1
+                : corTextoMundo2;
+        }
     }
 
     void ConfigurarFundo(GameObject fundo, bool ativo){
